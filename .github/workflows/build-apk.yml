@@ -33,8 +33,10 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Recreate Official Android Platform
-        run: flutter create --platforms=android .
+      - name: Recreate Clean Official Android Platform
+        run: |
+          rm -rf android
+          flutter create --platforms=android --org com.example.tracker_f .
 
       - name: Get Dependencies
         run: flutter pub get
