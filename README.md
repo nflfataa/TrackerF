@@ -1,10 +1,6 @@
 # TrackerF — Personal Finance Tracker for Students
 
 <p align="center">
-  <img src="image.png" alt="TrackerF Preview" width="650"/>
-</p>
-
-<p align="center">
   <b>Aplikasi pencatat keuangan harian mahasiswa yang cepat, ringan, dan 100% offline-first.</b>
 </p>
 
