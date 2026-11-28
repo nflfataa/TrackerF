@@ -12,6 +12,12 @@
   <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android" alt="Android"/>
 </p>
 
+<p align="center">
+  <a href="https://github.com/nflfataa/TrackerF/releases/latest">
+    <img src="https://img.shields.io/badge/Download%20APK-v1.0.0-8A2BE2?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/>
+  </a>
+</p>
+
 ---
 
 ## 📖 Tentang TrackerF
