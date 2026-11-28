@@ -169,28 +169,15 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Text(
-                      CurrencyFormatter.format(_parsedAmount),
-                      style: const TextStyle(
-                        fontSize: 40,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
-                        letterSpacing: -0.5,
-                      ),
-                    ),
-                    // Cursor berkedip halus
-                    Container(
-                      margin: const EdgeInsets.only(left: 4),
-                      width: 3,
-                      height: 34,
-                      color: AppColors.primary,
-                    ),
-                  ],
+                Text(
+                  CurrencyFormatter.format(_parsedAmount),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 40,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimary,
+                    letterSpacing: -0.5,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 const Text(

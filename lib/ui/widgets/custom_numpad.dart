@@ -47,29 +47,36 @@ class CustomNumpad extends StatelessWidget {
             children: [
               // Tombol shortcut 000 (sangat berguna untuk transaksi Rupiah)
               Expanded(
-                child: _buildButton(
-                  title: '000',
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                    onDigitPressed('000');
-                  },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: _buildButton(
+                    title: '000',
+                    onTap: () {
+                      HapticFeedback.lightImpact();
+                      onDigitPressed('000');
+                    },
+                  ),
                 ),
               ),
-              const SizedBox(width: 12),
               // Tombol 0
               Expanded(
-                child: _buildButton(
-                  title: '0',
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                    onDigitPressed('0');
-                  },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: _buildButton(
+                    title: '0',
+                    onTap: () {
+                      HapticFeedback.lightImpact();
+                      onDigitPressed('0');
+                    },
+                  ),
                 ),
               ),
-              const SizedBox(width: 12),
               // Tombol Backspace
               Expanded(
-                child: _buildBackspaceButton(),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: _buildBackspaceButton(),
+                ),
               ),
             ],
           ),
