@@ -60,6 +60,7 @@ jobs:
           draft: false
           prerelease: false
           files: TrackerF-v1.0.0.apk
+          token: ${{ secrets.GITHUB_TOKEN }}
           body: |
             ## 📱 TrackerF v1.0.0 Release
 
