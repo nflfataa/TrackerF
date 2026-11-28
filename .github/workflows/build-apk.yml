@@ -54,7 +54,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME}"
           if [[ -z "$VERSION" || "$VERSION" == "main" ]]; then
-            VERSION="v1.0.1"
+            VERSION="v1.0.2"
           fi
           cp build/app/outputs/flutter-apk/app-release.apk "TrackerF-${VERSION}.apk"
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
@@ -87,6 +87,7 @@ jobs:
             3. Jika muncul peringatan keamanan, pilih **"Izinkan penginstalan dari sumber ini"**.
             4. Ketuk **Install** dan aplikasi siap digunakan!
 
-            ### ✨ Pembaruan v1.0.1:
-            - **Perbaikan Numpad & Input Nominal:** Border numpad kini sejajar presisi dan tampilan angka bebas dari glitch garis kursor miring.
-            - **Navigasi Bersih & Ringan:** Menghapus fitur Akun dummy, navigasi menjadi 3 menu utama (Home, Transaksi, Analisis) dengan tombol tambah (+) di kanan bawah.
+            ### ✨ Pembaruan v1.0.2:
+            - **Rework UI Layar Akun Bebas AI-Slop:** Profil pengguna lokal bersih tanpa email rekaan, banner keamanan solid tanpa gradient/blobs, dan aksi Hapus Semua Data dengan dialog konfirmasi aman.
+            - **Navigasi 4-Tab & Center FAB:** Struktur navigasi lengkap (Home, Riwayat, Analitik, Akun) dengan Floating Action Button (+) di tengah.
+            - **Palet Warna Emerald Calm Fintech:** Penerapan tema solid hijau zamrud (#045C4A) dan kanvas mint pucat (#F5FAF8) sesuai design.md v2.0.

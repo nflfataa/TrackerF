@@ -1,7 +1,7 @@
 name: tracker_f
 description: "TrackerF - Aplikasi pencatat keuangan mahasiswa (100% offline-first)"
 publish_to: 'none'
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
