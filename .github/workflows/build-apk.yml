@@ -36,7 +36,7 @@ jobs:
       - name: Recreate Clean Official Android Platform
         run: |
           rm -rf android
-          flutter create --platforms=android --org com.example.tracker_f .
+          flutter create --platforms=android --project-name tracker_f --org com.example .
 
       - name: Get Dependencies
         run: flutter pub get
