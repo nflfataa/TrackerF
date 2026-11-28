@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/nflfataa/TrackerF/releases/latest">
-    <img src="https://img.shields.io/badge/Download%20APK-v1.0.0-8A2BE2?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/>
+    <img src="https://img.shields.io/badge/Download%20APK-v1.0.1-8A2BE2?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/>
   </a>
 </p>
 
@@ -80,7 +80,7 @@ lib/
 │   └── repositories/          # category_repository.dart, transaction_repository.dart
 ├── providers/                 # category_provider.dart, transaction_provider.dart
 └── ui/
-    ├── screens/               # dashboard, add_transaction, select_category, account, transactions, analytics, main
+    ├── screens/               # dashboard, add_transaction, select_category, transactions, analytics, main
     └── widgets/               # custom_numpad, category_chip, category_grid_item, transaction_card, confirmation_dialog
 test/
 └── unit/                      # Unit test untuk currency formatter, model, dan kalkulasi saldo

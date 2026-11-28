@@ -50,37 +50,43 @@ jobs:
           flutter build apk --release --no-tree-shake-icons
 
       - name: Prepare APK Asset
+        id: vars
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk TrackerF-v1.0.0.apk
+          VERSION="${GITHUB_REF_NAME}"
+          if [[ -z "$VERSION" || "$VERSION" == "main" ]]; then
+            VERSION="v1.0.1"
+          fi
+          cp build/app/outputs/flutter-apk/app-release.apk "TrackerF-${VERSION}.apk"
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          echo "apk_file=TrackerF-${VERSION}.apk" >> $GITHUB_OUTPUT
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TrackerF-v1.0.0.apk
-          path: TrackerF-v1.0.0.apk
+          name: ${{ steps.vars.outputs.apk_file }}
+          path: ${{ steps.vars.outputs.apk_file }}
 
       - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: "TrackerF v1.0.0 — Android APK Release"
-          tag_name: "v1.0.0"
+          name: "TrackerF ${{ steps.vars.outputs.version }} — Android APK Release"
+          tag_name: ${{ steps.vars.outputs.version }}
           draft: false
           prerelease: false
-          files: TrackerF-v1.0.0.apk
+          files: ${{ steps.vars.outputs.apk_file }}
           token: ${{ secrets.GITHUB_TOKEN }}
           body: |
-            ## 📱 TrackerF v1.0.0 Release
+            ## 📱 TrackerF ${{ steps.vars.outputs.version }} Release
 
             Aplikasi pencatat keuangan mahasiswa yang cepat, ringan, dan 100% offline-first.
 
             ### 📥 Cara Pasang di HP Android:
-            1. Unduh berkas **`TrackerF-v1.0.0.apk`** di bagian *Assets* di bawah ini.
+            1. Unduh berkas **`${{ steps.vars.outputs.apk_file }}`** di bagian *Assets* di bawah ini.
             2. Buka file APK yang sudah diunduh di HP Anda.
             3. Jika muncul peringatan keamanan, pilih **"Izinkan penginstalan dari sumber ini"**.
             4. Ketuk **Install** dan aplikasi siap digunakan!
 
-            ### ✨ Fitur Unggulan:
-            - **100% Offline-First:** SQLite lokal, privasi aman tanpa internet.
-            - **Custom Numpad:** Input nominal tanpa memunculkan keyboard sistem.
-            - **Dashboard Saldo:** Perhitungan real-time pemasukan, pengeluaran, dan saldo.
-            - **Kategori Lengkap:** Filter dinamis dan opsi penambahan kategori kustom.
+            ### ✨ Pembaruan v1.0.1:
+            - **Perbaikan Numpad & Input Nominal:** Border numpad kini sejajar presisi dan tampilan angka bebas dari glitch garis kursor miring.
+            - **Navigasi Bersih & Ringan:** Menghapus fitur Akun dummy, navigasi menjadi 3 menu utama (Home, Transaksi, Analisis) dengan tombol tambah (+) di kanan bawah.
