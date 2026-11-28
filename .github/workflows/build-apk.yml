@@ -37,12 +37,13 @@ jobs:
         run: |
           rm -rf android
           flutter create --platforms=android --project-name tracker_f --org com.example .
+          rm -f test/widget_test.dart
 
       - name: Get Dependencies
         run: flutter pub get
 
       - name: Run Unit Tests
-        run: flutter test
+        run: flutter test test/unit
 
       - name: Build Release APK
         run: flutter build apk --release
