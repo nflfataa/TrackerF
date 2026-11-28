@@ -46,7 +46,8 @@ jobs:
         run: flutter test test/unit
 
       - name: Build Release APK
-        run: flutter build apk --release
+        run: |
+          flutter build apk --release > build.log 2>&1 || { echo "=== BUILD LOG FAILURE ==="; tail -n 150 build.log; exit 1; }
 
       - name: Prepare APK Asset
         run: |
