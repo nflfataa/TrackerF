@@ -52,6 +52,15 @@ class TransactionRepository {
     }
   }
 
+  Future<int> deleteAllTransactions() async {
+    try {
+      final db = await _dbHelper.database;
+      return await db.delete(AppConstants.tableTransactions);
+    } catch (e) {
+      throw Exception('Gagal menghapus semua transaksi: $e');
+    }
+  }
+
   Future<List<TransactionModel>> getAllTransactions() async {
     try {
       final db = await _dbHelper.database;

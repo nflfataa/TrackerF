@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
+import 'account_screen.dart';
 import 'add_transaction_screen.dart';
 import 'analytics_screen.dart';
 import 'dashboard_screen.dart';
 import 'transactions_screen.dart';
 
-/// Screen Utama dengan Bottom Navigation Bar (Home, Transaction, Analytics)
-/// dan Floating Action Button (FAB) di kanan bawah untuk menambah transaksi.
+/// Screen Utama dengan 4 Tab Bottom Navigation Bar & Center FAB
+/// Mengikuti PRD (F-08, F-09) dan antislop-ui
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -27,6 +28,7 @@ class _MainScreenState extends State<MainScreen> {
       ),
       const TransactionsScreen(),
       const AnalyticsScreen(),
+      const AccountScreen(),
     ];
 
     return Scaffold(
@@ -35,23 +37,24 @@ class _MainScreenState extends State<MainScreen> {
         index: _currentIndex,
         children: pages,
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: _buildFab(context),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: _buildCenterFab(context),
       bottomNavigationBar: _buildBottomNav(),
     );
   }
 
-  Widget _buildFab(BuildContext context) {
+  Widget _buildCenterFab(BuildContext context) {
     return Container(
-      width: 56,
-      height: 56,
-      decoration: const BoxDecoration(
+      width: 58,
+      height: 58,
+      margin: const EdgeInsets.only(top: 20),
+      decoration: BoxDecoration(
         color: AppColors.primary,
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: Color(0x408A2BE2),
-            offset: Offset(0, 4),
+            color: AppColors.primary.withOpacity(0.35),
+            offset: const Offset(0, 4),
             blurRadius: 16,
           ),
         ],
@@ -97,7 +100,7 @@ class _MainScreenState extends State<MainScreen> {
           height: 64,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // Tab 0: Home
               _buildNavItem(
@@ -106,19 +109,30 @@ class _MainScreenState extends State<MainScreen> {
                 activeIcon: Icons.home_rounded,
                 label: 'Home',
               ),
-              // Tab 1: Transaction
+              // Tab 1: Riwayat
               _buildNavItem(
                 index: 1,
                 icon: Icons.receipt_long_outlined,
                 activeIcon: Icons.receipt_long_rounded,
-                label: 'Transaction',
+                label: 'Riwayat',
               ),
-              // Tab 2: Analytics
+
+              // Spacer untuk FAB di tengah
+              const SizedBox(width: 48),
+
+              // Tab 2: Analitik
               _buildNavItem(
                 index: 2,
                 icon: Icons.bar_chart_rounded,
                 activeIcon: Icons.bar_chart_rounded,
-                label: 'Analytics',
+                label: 'Analitik',
+              ),
+              // Tab 3: Akun
+              _buildNavItem(
+                index: 3,
+                icon: Icons.person_outline_rounded,
+                activeIcon: Icons.person_rounded,
+                label: 'Akun',
               ),
             ],
           ),
@@ -140,7 +154,7 @@ class _MainScreenState extends State<MainScreen> {
       onTap: () => setState(() => _currentIndex = index),
       borderRadius: BorderRadius.circular(16),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

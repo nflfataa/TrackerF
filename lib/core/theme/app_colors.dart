@@ -4,13 +4,17 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Warna Inti
-  static const Color primary = Color(0xFF8A2BE2); // Ungu Primer
-  static const Color primarySoft = Color(0xFFF3E8FD); // Latar lembut ungu
-  static const Color primaryDark = Color(0xFF6B18BD);
-  static const Color background = Color(0xFFF8F9FA); // Latar layar
+  // Warna Inti (Emerald Calm Fintech v2.0 sesuai design.md)
+  static const Color primary = Color(0xFF045C4A); // Hijau zamrud primer
+  static const Color primaryDeep = Color(0xFF025544); // Kartu saldo & banner keamanan
+  static const Color primaryPressed = Color(0xFF034437);
+  static const Color primarySoft = Color(0xFFDFF4ED); // Latar lembut mint-emerald
+  static const Color primaryTint = Color(0xFFEAF7F2);
+  static const Color primaryDark = Color(0xFF025544);
+  static const Color background = Color(0xFFF5FAF8); // Latar kanvas mint pucat
   static const Color surface = Color(0xFFFFFFFF); // Kartu, bottom nav
   static const Color onPrimary = Color(0xFFFFFFFF);
+  static const Color onPrimaryMuted = Color(0xFFC9E5DC);
 
   // Teks & Divider
   static const Color textPrimary = Color(0xFF1A1A2E);

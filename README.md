@@ -8,13 +8,13 @@
   <img src="https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter" alt="Flutter"/>
   <img src="https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart" alt="Dart"/>
   <img src="https://img.shields.io/badge/Database-SQLite%20(sqflite)-003B57?logo=sqlite" alt="SQLite"/>
-  <img src="https://img.shields.io/badge/Architecture-Offline--First-8A2BE2" alt="Offline-First"/>
+  <img src="https://img.shields.io/badge/Architecture-Offline--First-045C4A" alt="Offline-First"/>
   <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android" alt="Android"/>
 </p>
 
 <p align="center">
   <a href="https://github.com/nflfataa/TrackerF/releases/latest">
-    <img src="https://img.shields.io/badge/Download%20APK-v1.0.1-8A2BE2?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/>
+    <img src="https://img.shields.io/badge/Download%20APK-v1.0.1-025544?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/>
   </a>
 </p>
 
@@ -34,7 +34,7 @@ Mahasiswa sering kali memiliki pemasukan tidak teratur (kiriman orang tua, beasi
 - 💳 **Dashboard & Saldo Real-Time:** Menampilkan total saldo, total pemasukan, total pengeluaran, serta daftar transaksi terbaru secara otomatis.
 - 🛡️ **100% Offline-First & Privat:** Seluruh data tersimpan secara lokal di SQLite perangkat Anda. Tidak ada analitik, tidak ada sinkronisasi server, dan data tidak pernah keluar dari HP Anda.
 - 📊 **Statistik & Analisis Pengeluaran:** Memantau persentase alokasi pengeluaran per kategori.
-- 🎨 **Desain Clean & Konsisten:** Mengikuti panduan warna solid ungu primer (`#8A2BE2`), radius sudut konsisten, dan bayangan lembut tanpa gradien pada elemen interaktif.
+- 🎨 **Desain Emerald & Konsisten:** Mengikuti panduan warna solid hijau zamrud (`#045C4A`), kartu saldo `#025544`, latar mint, radius sudut konsisten, dan bayangan lembut tanpa gradien pada elemen interaktif.
 
 ---
 

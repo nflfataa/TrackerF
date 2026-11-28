@@ -98,6 +98,18 @@ class TransactionProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> deleteAllTransactions() async {
+    try {
+      await _repository.deleteAllTransactions();
+      await loadData();
+      return true;
+    } catch (e) {
+      _errorMessage = e.toString();
+      notifyListeners();
+      return false;
+    }
+  }
+
   /// Ringkasan pengeluaran per kategori untuk visualisasi & analytics
   Map<String, int> getExpenseByCategory() {
     final map = <String, int>{};
