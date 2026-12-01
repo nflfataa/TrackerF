@@ -19,12 +19,22 @@ class CurrencyFormatter {
 
   /// Format dengan tanda +/- sesuai tipe: misal + Rp 500.000 atau - Rp 25.000
   static String formatWithSign(int amount, String type) {
-    final formatted = format(amount);
+    final formatted = format(amount.abs());
     if (type == AppConstants.typeIncome) {
       return '+ $formatted';
     } else {
       return '- $formatted';
     }
+  }
+
+  /// Format selisih/delta bertanda: + Rp 320.500, - Rp 45.000, atau Rp 0
+  static String formatSignedDelta(int amount) {
+    if (amount > 0) {
+      return '+ ${format(amount)}';
+    } else if (amount < 0) {
+      return '- ${format(amount.abs())}';
+    }
+    return format(0);
   }
 
   /// Format angka murni tanpa awalan "Rp " untuk input numpad
