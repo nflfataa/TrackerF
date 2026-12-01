@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
+import '../widgets/app_motion.dart';
 import 'account_screen.dart';
 import 'add_transaction_screen.dart';
 import 'analytics_screen.dart';
@@ -25,6 +26,9 @@ class _MainScreenState extends State<MainScreen> {
         onSeeAllTransactions: () {
           setState(() => _currentIndex = 1);
         },
+        onNavigateToTab: (index) {
+          setState(() => _currentIndex = index);
+        },
       ),
       const TransactionsScreen(),
       const AnalyticsScreen(),
@@ -33,9 +37,15 @@ class _MainScreenState extends State<MainScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: IndexedStack(
-        index: _currentIndex,
-        children: pages,
+      body: AnimatedSwitcher(
+        duration: AppMotion.duration(context, 260),
+        switchInCurve: Curves.easeInOut,
+        switchOutCurve: Curves.easeInOut,
+        transitionBuilder: AppMotion.switcherTransition,
+        child: KeyedSubtree(
+          key: ValueKey<int>(_currentIndex),
+          child: pages[_currentIndex],
+        ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: _buildCenterFab(context),
@@ -66,9 +76,7 @@ class _MainScreenState extends State<MainScreen> {
           customBorder: const CircleBorder(),
           onTap: () {
             Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const AddTransactionScreen(),
-              ),
+              AppMotion.pageRoute(const AddTransactionScreen()),
             );
           },
           child: const Center(
