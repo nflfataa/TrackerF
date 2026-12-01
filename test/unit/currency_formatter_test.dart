@@ -28,6 +28,14 @@ void main() {
       expect(expenseFormatted, contains('25.000'));
     });
 
+    test('formatSignedDelta() memformat surplus, defisit, dan nol dengan jelas', () {
+      expect(CurrencyFormatter.formatSignedDelta(320500), startsWith('+'));
+      expect(CurrencyFormatter.formatSignedDelta(320500), contains('320.500'));
+      expect(CurrencyFormatter.formatSignedDelta(-45000), startsWith('-'));
+      expect(CurrencyFormatter.formatSignedDelta(-45000), contains('45.000'));
+      expect(CurrencyFormatter.formatSignedDelta(0), contains('0'));
+    });
+
     test('parse() membersihkan simbol dan mengembalikan integer murni', () {
       expect(CurrencyFormatter.parse('185.000'), equals(185000));
       expect(CurrencyFormatter.parse('Rp 1.250.000'), equals(1250000));
