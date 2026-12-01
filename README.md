@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/nflfataa/TrackerF/releases/latest">
-    <img src="https://img.shields.io/badge/Download%20APK-v1.0.2-025544?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/>
+    <img src="https://img.shields.io/badge/Download%20APK-v1.0.3-025544?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/>
   </a>
 </p>
 

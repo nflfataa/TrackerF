@@ -54,7 +54,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME}"
           if [[ -z "$VERSION" || "$VERSION" == "main" ]]; then
-            VERSION="v1.0.2"
+            VERSION="v1.0.3"
           fi
           cp build/app/outputs/flutter-apk/app-release.apk "TrackerF-${VERSION}.apk"
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
@@ -87,7 +87,7 @@ jobs:
             3. Jika muncul peringatan keamanan, pilih **"Izinkan penginstalan dari sumber ini"**.
             4. Ketuk **Install** dan aplikasi siap digunakan!
 
-            ### ✨ Pembaruan v1.0.2:
-            - **Rework UI Layar Akun Bebas AI-Slop:** Profil pengguna lokal bersih tanpa email rekaan, banner keamanan solid tanpa gradient/blobs, dan aksi Hapus Semua Data dengan dialog konfirmasi aman.
-            - **Navigasi 4-Tab & Center FAB:** Struktur navigasi lengkap (Home, Riwayat, Analitik, Akun) dengan Floating Action Button (+) di tengah.
-            - **Palet Warna Emerald Calm Fintech:** Penerapan tema solid hijau zamrud (#045C4A) dan kanvas mint pucat (#F5FAF8) sesuai design.md v2.0.
+            ### ✨ Pembaruan v1.0.3:
+            - **Hero Saldo & Pemantauan per Tanggal:** Kartu saldo hijau zamrud dengan dekorasi lingkaran lembut, sembunyikan saldo, aksi cepat, serta filter tanggal di Dashboard & Riwayat untuk memantau saldo, pemasukan, pengeluaran, dan riwayat harian.
+            - **Tambah Transaksi & Analitik Baru:** Penyesuaian tampilan Tambah Transaksi (CustomNumpad & CategoryChip) dan layar Analitik dengan grafik batang 6 periode (Minggu/Bulan/Tahun) serta daftar kategori teratas.
+            - **Transisi Halus & Status Akun:** Animasi pergantian tab, buka/tutup layar, angka saldo, dan bar chart yang menghormati preferensi aksesibilitas, serta status Under Maintenance sementara di tab Akun.

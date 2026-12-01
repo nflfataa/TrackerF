@@ -3,7 +3,7 @@ class AppConstants {
   AppConstants._();
 
   static const String appName = 'TrackerF';
-  static const String appVersion = '1.0.2';
+  static const String appVersion = '1.0.3';
 
   // Transaction Types
   static const String typeExpense = 'expense';
