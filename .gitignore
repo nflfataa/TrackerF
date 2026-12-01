@@ -47,12 +47,5 @@ key.properties
 *.aab
 
 # Specification, prompt & reference files
-prd.md
-design.md
-agents.md
-AGENTS.md
-image.png
-images/
-design_refs/
 *.figcraft
 
